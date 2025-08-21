@@ -8,6 +8,7 @@
     "node",
     "express",
     "react",
+    "redux",
     "typescript"
   ],
   "homepage": "https://github.com/eidoriantan/template-node-web#readme",
@@ -41,14 +42,17 @@
     "express": "^5.1.0"
   },
   "devDependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.1",
+    "axios": "^1.11.0",
     "concurrently": "^9.2.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-redux": "^9.2.0",
     "react-router-dom": "^7.8.1",
     "tsx": "^4.20.4",
     "typescript": "^5.9.2",
