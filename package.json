@@ -1,0 +1,57 @@
+{
+  "name": "template-node-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template for a Node.js web application with Express, Reactjs, and TypeScript",
+  "keywords": [
+    "template",
+    "node",
+    "express",
+    "react",
+    "typescript"
+  ],
+  "homepage": "https://github.com/eidoriantan/template-node-web#readme",
+  "bugs": {
+    "url": "https://github.com/eidoriantan/template-node-web/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eidoriantan/template-node-web.git"
+  },
+  "license": "UNLICENSED",
+  "author": {
+    "name": "Adriane Justine Tan",
+    "email": "admin@eidoriantan.me",
+    "url": "https://eidoriantan.me"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "concurrently \"npm run build:frontend\" \"npm run build:service\"",
+    "build:frontend": "vite build --emptyOutDir",
+    "build:service": "tsc -p tsconfig.service.json",
+    "start": "node dist/index.js",
+    "start:dev": "concurrently \"npm run start:frontend:dev\" \"npm run start:service:dev\"",
+    "start:frontend:dev": "vite",
+    "start:service:dev": "node --import=tsx --watch src/service/index.ts",
+    "test": "echo \"Error: no test specified\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.1",
+    "concurrently": "^9.2.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.1",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}
