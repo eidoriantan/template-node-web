@@ -1,4 +1,5 @@
 import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 
@@ -11,7 +12,22 @@ app.use(express.static('build'));
 
 app.use('/api/cars', epCars);
 
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  console.error(err)
+  res.json({
+    success: false,
+    message: err.message
+  })
+})
+
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+
+process.on('SIGTERM', async () => {
+  console.log('SIGTERM signal received: gracefully shutting down')
+  server.close();
+});
+
+export { app, server };
